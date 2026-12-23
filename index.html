@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 PHYSICS PRACTICAL — 6. PN JUNCTION DIODE V-I CHARACTERISTICS (PN சந்தி டையோடின் V மற்றும் I பண்பு வரைகோடுகள்)</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --secondary: #0284c7;
+    --accent: #16a34a;
+    --danger: #dc2626;
+    --purple: #7c3aed;
+    --gold: #eab308;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; padding: 15px; background: #e2e8f0; color: #0f172a; line-height: 1.55; }
+
+  .page-container {
+    max-width: 1260px; margin: 0 auto; background: var(--card);
+    padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+
+  /* Header */
+  .doc-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white; padding: 14px 20px; border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .doc-header h1 { margin: 0; font-size: 1.14rem; }
+  .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .team-selector {
+    background: rgba(255,255,255,0.18); padding: 6px 12px; border-radius: 6px;
+    display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 0.9rem;
+  }
+  .team-selector select {
+    padding: 4px 8px; border-radius: 4px; border: none; font-weight: bold; color: #1e3a8a; cursor: pointer;
+  }
+  .hdr-btn {
+    background: #facc15; color: #000; border: none; padding: 8px 14px;
+    border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.85rem;
+  }
+  .hdr-btn.viva-btn { background: #ffffff; color: #1e3a8a; }
+
+  .section-title {
+    background: #eff6ff; border-left: 5px solid var(--primary);
+    padding: 8px 14px; margin: 22px 0 12px 0; font-size: 1.08rem;
+    font-weight: bold; color: var(--primary); border-radius: 0 6px 6px 0;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+
+  sub, sup { line-height: 0; font-size: 0.75em; }
+
+  /* Proper HTML Fraction CSS */
+  .frac {
+    display: inline-flex; flex-direction: column; align-items: center;
+    vertical-align: middle; margin: 0 4px; font-size: 0.95em;
+  }
+  .frac .num {
+    border-bottom: 1.5px solid #0f172a; padding: 0 6px 2px 6px; text-align: center;
+  }
+  .frac .den {
+    padding: 2px 6px 0 6px; text-align: center;
+  }
+
+  /* Concept Box */
+  .concept-box {
+    background: #f0f9ff; border: 1.5px solid #38bdf8; border-left: 6px solid #0284c7;
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.94rem;
+  }
+  .concept-box .tag {
+    display: inline-block; background: #0284c7; color: white; font-size: 0.76rem;
+    font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+  }
+  .concept-box.warn {
+    background: #fef2f2; border-color: #f87171; border-left-color: #dc2626; color: #7f1d1d;
+  }
+  .concept-box.warn .tag { background: #dc2626; }
+  .concept-box.success {
+    background: #f0fdf4; border-color: #4ade80; border-left-color: #16a34a; color: #14532d;
+  }
+  .concept-box.success .tag { background: #16a34a; }
+
+  /* Formula Section */
+  .formula-grid {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 15px; align-items: center;
+  }
+  @media (max-width: 768px) { .formula-grid { grid-template-columns: 1fr; } }
+  .formula-box {
+    background: #fefce8; border: 2px solid #eab308; border-radius: 8px;
+    padding: 16px; text-align: center; font-size: 1.08rem; font-weight: bold;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-bottom: 8px; }
+  th, td { border: 1px solid #94a3b8; padding: 5px 6px; text-align: center; }
+  th { background: #f1f5f9; color: #1e293b; font-weight: 700; }
+  tr.unit-row th {
+    background: #e2e8f0; color: #334155; font-size: 0.8rem; padding: 3px 6px; font-weight: 700;
+  }
+  .val-cell { font-weight: bold; color: var(--primary); }
+
+  /* Lab Workspace */
+  .lab-workspace {
+    display: grid; grid-template-columns: 255px 1fr; gap: 15px;
+    background: #f1f5f9; padding: 15px; border-radius: 10px; border: 2px solid #94a3b8;
+  }
+  @media (max-width: 920px) { .lab-workspace { grid-template-columns: 1fr; } }
+
+  .apparatus-tray {
+    background: white; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .tray-title { font-weight: bold; font-size: 0.96rem; color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; }
+  .app-row { display: flex; gap: 5px; align-items: stretch; }
+  .app-item {
+    flex: 1; padding: 8px 10px; border: 2px solid #0284c7; background: #e0f2fe; border-radius: 6px;
+    cursor: pointer; font-weight: 600; font-size: 0.82rem; text-align: left;
+    transition: 0.2s; display: flex; justify-content: space-between; align-items: center; color: #0f172a;
+  }
+  .app-item:hover { background: #bae6fd; }
+  .app-item.connected { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .plus-icon { font-size: 1.05rem; font-weight: 800; color: #0284c7; line-height: 1; }
+  .remove-btn {
+    display: none; align-items: center; justify-content: center;
+    background: #fee2e2; border: 1.5px solid #dc2626; color: #dc2626;
+    border-radius: 6px; padding: 0 9px; cursor: pointer; font-weight: bold; font-size: 0.85rem;
+  }
+  .remove-btn:hover { background: #fecaca; }
+
+  .tray-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .auto-connect-btn {
+    flex: 1; padding: 9px 8px; background: #475569; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+  }
+  .disconnect-all-btn {
+    padding: 9px 12px; background: #dc2626; color: white;
+    border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: bold;
+  }
+
+  .circuit-stage {
+    background: #ffffff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 14px;
+  }
+  .status-banner {
+    background: #fef08a; padding: 8px 12px; border-radius: 6px; font-weight: bold;
+    color: #854d0e; margin-bottom: 10px; font-size: 0.88rem; text-align: center;
+  }
+  .status-banner.ready { background: #dcfce7; color: #166534; }
+
+  /* Bias Switch Tabs */
+  .mode-tabs {
+    display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .mode-tab {
+    flex: 1; padding: 9px 12px; border-radius: 7px; border: 2px solid #0284c7;
+    background: #f1f5f9; color: #1e3a8a; font-weight: bold; cursor: pointer; font-size: 0.86rem; text-align: center;
+  }
+  .mode-tab.active {
+    background: #1e3a8a; color: #ffffff; border-color: #eab308; box-shadow: 0 2px 8px rgba(30,58,138,0.25);
+  }
+
+  .circuit-canvas-wrap {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 8px; margin-bottom: 10px;
+  }
+
+  /* Analog Voltmeter & Ammeter Gauges */
+  .meters-display {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 10px;
+  }
+  @media (max-width: 640px) { .meters-display { grid-template-columns: 1fr; } }
+
+  .analog-meter-card {
+    background: #1e293b; border: 3px solid #475569; border-radius: 12px; padding: 8px 12px;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.45); color: #f8fafc;
+  }
+  .analog-meter-title {
+    font-size: 0.8rem; font-weight: bold; color: #93c5fd; text-align: center; margin-bottom: 4px;
+  }
+  .meter-reading-badge {
+    background: #020617; border: 1.5px solid #38bdf8; border-radius: 6px;
+    padding: 4px 10px; text-align: center; font-family: monospace;
+    font-size: 1.05rem; font-weight: 800; color: #facc15; margin-top: 2px;
+  }
+
+  .controls-bar {
+    background: #eff6ff; border: 1.5px solid #93c5fd; border-radius: 8px; padding: 10px 12px;
+  }
+  .btn { padding: 7px 12px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; color: white; font-size: 0.82rem; transition: 0.2s; }
+  .btn-step { background: #334155; }
+  .btn-rec { background: #16a34a; }
+  .btn-rec-all { background: #7c3aed; }
+  .btn-toggle { background: #0284c7; }
+  .btn-toggle.active { background: #ea580c; box-shadow: 0 0 0 2px #fed7aa; }
+  .btn-del { background: #dc2626; padding: 5px 10px; font-size: 0.8rem; }
+
+  /* Side-by-Side Tables + Graph Layout */
+  .obs-graph-grid {
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 16px; align-items: start;
+  }
+  @media (max-width: 980px) { .obs-graph-grid { grid-template-columns: 1fr; } }
+
+  .tables-stack {
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .table-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px;
+  }
+
+  /* Graph Sheet */
+  .graph-card {
+    background: #ffffff; border: 2px solid #94a3b8; border-radius: 10px; padding: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .graph-header {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 8px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 6px;
+  }
+  .scale-badge {
+    font-size: 0.74rem; background: #fefce8; border: 1px solid #eab308;
+    padding: 4px 8px; border-radius: 5px; color: #713f12; font-weight: 600;
+  }
+
+  /* Compact Record Note Helper Strip inside Graph Card */
+  .record-helper-strip {
+    margin-top: 8px; background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: 7px;
+    padding: 8px 12px; font-size: 0.84rem; color: #14532d;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .record-helper-strip .coord-pill {
+    background: #0f172a; color: #facc15; padding: 3px 9px; border-radius: 5px;
+    font-family: monospace; font-weight: bold; font-size: 0.88rem;
+  }
+
+  .graph-readout-strip {
+    margin-top: 8px; background: #eff6ff; border: 1.5px solid #3b82f6; border-radius: 6px;
+    padding: 8px 10px; font-size: 0.83rem; color: #1e3a8a; font-weight: bold;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+
+  /* Step-by-Step Guided Calculation Box */
+  .calc-card {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 16px 18px; font-size: 0.94rem;
+  }
+  .math-line { margin: 10px 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .sub-step-box {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #fefce8; border: 1.5px solid #eab308; border-radius: 6px;
+    padding: 4px 10px; font-weight: bold; color: #713f12;
+  }
+  .sub-val-hi { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; border: 1px solid #16a34a; }
+  .sub-val-lo { background: #e0f2fe; color: #1e3a8a; padding: 2px 6px; border-radius: 4px; border: 1px solid #0284c7; }
+  .sub-val-res { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 4px; border: 1px solid #dc2626; }
+
+  /* Procedure Box */
+  .procedure-card {
+    background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px 20px; font-size: 0.95rem;
+  }
+  .procedure-card ul { margin: 0; padding-left: 20px; }
+  .procedure-card li { margin-bottom: 7px; }
+  .boxed-formula {
+    display: inline-block; border: 2px solid #1e3a8a; background: #eff6ff;
+    padding: 8px 18px; border-radius: 6px; font-weight: bold; font-size: 1.12rem;
+    color: #1e3a8a; margin: 6px 0;
+  }
+
+  .final-result {
+    background: #ecfdf5; border: 2px solid #16a34a; border-radius: 8px;
+    padding: 15px 20px; margin-top: 15px; font-size: 1.05rem;
+  }
+
+  /* Viva Modal */
+  .modal {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 1000;
+  }
+  .modal-box {
+    background: white; padding: 22px; border-radius: 10px; max-width: 560px; width: 92%; max-height: 90vh; overflow-y: auto;
+  }
+  .viva-opt {
+    display: block; width: 100%; text-align: left; padding: 9px 12px; margin: 6px 0;
+    border: 1.5px solid #cbd5e1; border-radius: 6px; background: #f8fafc; cursor: pointer; font-size: 0.9rem;
+  }
+  .viva-opt:hover { background: #e0f2fe; border-color: #0284c7; }
+
+  @media print {
+    .apparatus-tray, .controls-bar, .mode-tabs, .header-actions, .concept-box, .btn-del, .record-helper-strip { display: none !important; }
+    .lab-workspace { grid-template-columns: 1fr; }
+    body { background: white; padding: 0; }
+    .page-container { box-shadow: none; padding: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-container">
+  <!-- Header -->
+  <div class="doc-header">
+    <div>
+      <h1>12 PHYSICS PRACTICAL — 6. PN சந்தி டையோடின் V மற்றும் I இடையேயான பண்பு வரைகோடுகள் (PN Junction Diode)</h1>
+    </div>
+    <div class="header-actions">
+      <div class="team-selector">
+        <label for="teamSelect">Team No:</label>
+        <select id="teamSelect" onchange="changeTeam(this.value)"></select>
+      </div>
+      <button class="hdr-btn viva-btn" onclick="openViva()">❓ Viva கேள்விகள்</button>
+      <button class="hdr-btn" onclick="window.print()">🖨️ Print / PDF</button>
+    </div>
+  </div>
+
+  <!-- 1. Formula -->
+  <div class="section-title">1. வாய்ப்பாடு (Formula)</div>
+  <div class="concept-box">
+    <span class="tag">💡 தத்துவ விளக்கம் (Concept)</span><br>
+    முன்னோக்குச் சார்பில் டையோடின் மின்னழுத்த வேறுபாட்டை $0.1\text{ V}$ படிகளில் அதிகரிக்கும்போது, <strong>வளைவுப்புள்ளி மின்னழுத்த வேறுபாட்டிற்கு (Knee Voltage $\approx 0.55\text{ V}$)</strong> பிறகு மின்னோட்டம் வேகமாக அதிகரிக்கிறது. முன்னோக்குப் பண்பு வரைகோட்டின் நேர்கோட்டுப் பகுதியின் <strong>சாய்வின் தலைகீழ் மதிப்பு</strong> முன்னோக்குச் சார்பு மின்தடையை ($R_F$) தருகிறது.
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-box">
+      டையோடின் முன்னோக்குச் சார்பு மின்தடை<br><br>
+      <span style="font-size:1.3rem; color:#1e3a8a;">
+        R<sub>F</sub> = <span class="frac"><span class="num">1</span><span class="den">சாய்வு</span></span> = <span class="frac"><span class="num">&Delta;V<sub>F</sub></span><span class="den">&Delta;I<sub>F</sub></span></span> &nbsp;<span style="font-size:1rem;">&Omega;</span>
+      </span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>குறியீடு</th><th>விளக்கம்</th><th>அலகு</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>R<sub>F</sub></strong></td><td>டையோடின் முன்னோக்குச் சார்பு மின்தடை</td><td>&Omega;</td></tr>
+        <tr><td><strong>&Delta;V<sub>F</sub></strong></td><td>முன்னோக்கு மின்னழுத்த வேறுபாட்டில் உள்ள மாறுதல்</td><td>V</td></tr>
+        <tr><td><strong>&Delta;I<sub>F</sub></strong></td><td>முன்னோக்கு மின்னோட்ட மாறுதல்</td><td>A</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 2. Interactive Circuit Lab -->
+  <div class="section-title">2. மின்சுற்று ஆய்வகம் (Analog Voltmeter &amp; Ammeter Lab)</div>
+  <div id="stepExplanation" class="concept-box">
+    <span class="tag">📘 படி 1: மின்சுற்று இணைப்பு</span><br>
+    <span id="whyText">இடதுபுறம் உள்ள 5 கருவிகளையும் கிளிக் செய்தோ அல்லது <strong>⚡ அனைத்தையும் இணை</strong> பொத்தானை அழுத்தியோ மின்சுற்றை அமைக்கவும்.</span>
+  </div>
+
+  <div class="lab-workspace">
+    <!-- Left Apparatus Tray -->
+    <div class="apparatus-tray">
+      <div class="tray-title">🧰 தேவையானவை (Apparatus)</div>
+      <div style="font-size:0.78rem; color:#475569;">கிளிக் செய்து இணைக்கவும் (❌ அழுத்தி நீக்கவும்):</div>
+
+      <div class="app-row">
+        <button class="app-item" id="item-Battery" onclick="connectItem('Battery')"><span>1. DC மின்மூலம் (0-2V / 0-15V)</span><span class="plus-icon" id="chk-Battery">+</span></button>
+        <button class="remove-btn" id="rem-Battery" onclick="disconnectItem('Battery')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Resistor" onclick="connectItem('Resistor')"><span>2. மின்தடையாக்கி (470 &Omega;)</span><span class="plus-icon" id="chk-Resistor">+</span></button>
+        <button class="remove-btn" id="rem-Resistor" onclick="disconnectItem('Resistor')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Ammeter" onclick="connectItem('Ammeter')"><span>3. அம்மீட்டர் (mA / &mu;A)</span><span class="plus-icon" id="chk-Ammeter">+</span></button>
+        <button class="remove-btn" id="rem-Ammeter" onclick="disconnectItem('Ammeter')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Diode" onclick="connectItem('Diode')"><span>4. PN சந்தி டையோடு (1N4007)</span><span class="plus-icon" id="chk-Diode">+</span></button>
+        <button class="remove-btn" id="rem-Diode" onclick="disconnectItem('Diode')">❌</button>
+      </div>
+      <div class="app-row">
+        <button class="app-item" id="item-Voltmeter" onclick="connectItem('Voltmeter')"><span>5. வோல்ட்மீட்டர் (V)</span><span class="plus-icon" id="chk-Voltmeter">+</span></button>
+        <button class="remove-btn" id="rem-Voltmeter" onclick="disconnectItem('Voltmeter')">❌</button>
+      </div>
+
+      <div class="tray-actions">
+        <button class="auto-connect-btn" onclick="connectAll()">⚡ அனைத்தையும் இணை</button>
+        <button class="disconnect-all-btn" onclick="disconnectAll()">🔄 நீக்கு</button>
+      </div>
+    </div>
+
+    <!-- Right Circuit Stage -->
+    <div class="circuit-stage">
+      <div id="statusBanner" class="status-banner">
+        ⚠️ மின்சுற்று முழுமையடையவில்லை (0/5). அனைத்து கருவிகளையும் இணைக்கவும்!
+      </div>
+
+      <div class="mode-tabs">
+        <button id="tabForward" class="mode-tab active" onclick="switchBias('FORWARD')">(1) முன்னோக்குச் சார்பு (Forward Bias: 0.1 – 0.7 V)</button>
+        <button id="tabReverse" class="mode-tab" onclick="switchBias('REVERSE')">(2) பின்னோக்குச் சார்பு (Reverse Bias: 1 – 10 V)</button>
+      </div>
+
+      <div class="circuit-canvas-wrap">
+        <div style="text-align:center; font-weight:bold; font-size:0.86rem; color:#1e3a8a; margin-bottom:4px;" id="circuitCaption">
+          முன்னோக்குச் சார்பில் PN சந்தி டையோடு (P &rarr; +ve, N &rarr; &minus;ve)
+        </div>
+        <svg viewBox="0 0 640 205" style="width:100%; height:auto; max-height:195px;">
+          <rect x="85" y="40" width="465" height="142" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
+
+          <!-- Variable DC Battery -->
+          <g id="svg-Battery" style="display:none;">
+            <line x1="85" y1="40" x2="85" y2="92" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="65" y1="92" x2="105" y2="92" stroke="#dc2626" stroke-width="3.5"/>
+            <line x1="74" y1="104" x2="96" y2="104" stroke="#0f172a" stroke-width="3.5"/>
+            <line x1="65" y1="116" x2="105" y2="116" stroke="#dc2626" stroke-width="3.5"/>
+            <line x1="74" y1="128" x2="96" y2="128" stroke="#0f172a" stroke-width="3.5"/>
+            <line x1="62" y1="132" x2="108" y2="87" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="108,87 100,89 106,95" fill="#dc2626"/>
+            <line x1="85" y1="128" x2="85" y2="182" stroke="#0f172a" stroke-width="2.5"/>
+            <text id="batTopSign" x="62" y="85" font-size="14" font-weight="bold" fill="#dc2626">+</text>
+            <text id="batBotSign" x="62" y="145" font-size="16" font-weight="bold" fill="#0f172a">&minus;</text>
+            <text id="batRangeText" x="15" y="114" font-size="12" font-weight="bold" fill="#1e3a8a">(0–2 V)</text>
+          </g>
+
+          <!-- 470 Ohm Resistor -->
+          <g id="svg-Resistor" style="display:none;">
+            <line x1="85" y1="40" x2="155" y2="40" stroke="#0f172a" stroke-width="2.5"/>
+            <polyline points="155,40 162,30 172,50 182,30 192,50 202,30 212,50 219,40" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+            <line x1="219" y1="40" x2="295" y2="40" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="187" y="22" font-size="12.5" font-weight="bold" fill="#dc2626" text-anchor="middle">470 &Omega;</text>
+          </g>
+
+          <!-- Milliammeter / Microammeter -->
+          <g id="svg-Ammeter" style="display:none;">
+            <circle cx="320" cy="40" r="22" fill="#facc15" stroke="#0f172a" stroke-width="2.2"/>
+            <text id="ammeterSymbol" x="320" y="45" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle">mA</text>
+            <text x="290" y="32" font-size="13" font-weight="bold" fill="#dc2626">+</text>
+            <text x="346" y="32" font-size="15" font-weight="bold" fill="#0f172a">&minus;</text>
+            <line x1="342" y1="40" x2="435" y2="40" stroke="#0f172a" stroke-width="2.5"/>
+          </g>
+
+          <!-- PN Junction Diode 1N4007 -->
+          <g id="svg-Diode" style="display:none;">
+            <line x1="435" y1="40" x2="435" y2="92" stroke="#0f172a" stroke-width="2.5"/>
+            <g id="diodeForwardShape">
+              <polygon points="418,92 452,92 435,124" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+              <line x1="417" y1="124" x2="453" y2="124" stroke="#0f172a" stroke-width="3.5"/>
+            </g>
+            <g id="diodeReverseShape" style="display:none;">
+              <line x1="417" y1="92" x2="453" y2="92" stroke="#0f172a" stroke-width="3.5"/>
+              <polygon points="418,124 452,124 435,92" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
+            </g>
+            <line x1="435" y1="124" x2="435" y2="182" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="85" y1="182" x2="435" y2="182" stroke="#0f172a" stroke-width="2.5"/>
+            <text x="382" y="113" font-size="12" font-weight="bold" fill="#1e3a8a" text-anchor="end">1N4007</text>
+          </g>
+
+          <!-- Voltmeter -->
+          <g id="svg-Voltmeter" style="display:none;">
+            <line x1="435" y1="40" x2="550" y2="40" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="550" y1="40" x2="550" y2="89" stroke="#0f172a" stroke-width="2.5"/>
+            <circle cx="550" cy="111" r="22" fill="#facc15" stroke="#0f172a" stroke-width="2.2"/>
+            <text x="550" y="116" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">V</text>
+            <text x="565" y="83" font-size="13" font-weight="bold" fill="#dc2626">+</text>
+            <text x="565" y="147" font-size="15" font-weight="bold" fill="#0f172a">&minus;</text>
+            <line x1="550" y1="133" x2="550" y2="182" stroke="#0f172a" stroke-width="2.5"/>
+            <line x1="435" y1="182" x2="550" y2="182" stroke="#0f172a" stroke-width="2.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Analog Voltmeter & Ammeter Gauges -->
+      <div class="meters-display">
+        <div class="analog-meter-card">
+          <div class="analog-meter-title" id="voltGaugeTitle">வோல்ட்மீட்டர் (Voltmeter — V)</div>
+          <svg id="voltGaugeSvg" viewBox="0 0 240 112" style="width:100%; height:105px; background:#fefce8; border-radius:8px; border:2px solid #94a3b8;"></svg>
+          <div class="meter-reading-badge" id="voltMeterVal">0.1 V</div>
+        </div>
+
+        <div class="analog-meter-card">
+          <div class="analog-meter-title" id="currGaugeTitle">மில்லி அம்மீட்டர் (Milliammeter — mA)</div>
+          <svg id="currGaugeSvg" viewBox="0 0 240 112" style="width:100%; height:105px; background:#fefce8; border-radius:8px; border:2px solid #94a3b8;"></svg>
+          <div class="meter-reading-badge" id="currMeterVal">0.0 mA</div>
+        </div>
+      </div>
+
+      <!-- Voltage Adjustment & Record Controls -->
+      <div class="controls-bar">
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+          <strong style="font-size:0.86rem; color:#1e3a8a;" id="sliderLabel">முன்னோக்கு மின்னழுத்தம் (0.1 V படிகள்):</strong>
+          <input type="range" id="voltSlider" min="0" max="6" step="1" value="0" style="flex:1;" oninput="onSliderChange(this.value)">
+          <button class="btn btn-step" onclick="stepVoltage(-1)">&minus;</button>
+          <button class="btn btn-step" onclick="stepVoltage(1)">+</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button class="btn btn-rec" onclick="recordCurrentReading()">📥 இந்த அளவீட்டை அட்டவணையில் பதிவு செய்</button>
+          <button class="btn btn-rec-all" onclick="autoFillBiasReadings()">⚡ இந்தச் சார்பின் அனைத்து அளவீடுகளையும் எடு</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Observation Tables (Left) & In-Graph Magnifying Lens (Right) -->
+  <div class="section-title">
+    <span>3. அட்டவணைகள் மற்றும் வரைபடத்திலேயே ஜூம் லென்ஸ் (In-Graph Magnifier)</span>
+  </div>
+
+  <div class="obs-graph-grid">
+    <!-- Left Column: Forward & Reverse Observation Tables -->
+    <div class="tables-stack">
+      <!-- Forward Table -->
+      <div class="table-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="color:#1e3a8a; font-size:0.93rem;">(1) முன்னோக்குச் சார்பு பண்பு வரைகோடு:</strong>
+          <button class="btn btn-del" onclick="clearForwardTable()">🗑️ அழி</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>வ. எண்</th>
+              <th>முன்னோக்குச் சார்பு மின்னழுத்த வேறுபாடு (V<sub>F</sub>)</th>
+              <th>முன்னோக்குச் சார்பு மின்னோட்டம் (I<sub>F</sub>)</th>
+            </tr>
+            <tr class="unit-row">
+              <th>-</th>
+              <th>V</th>
+              <th>mA</th>
+            </tr>
+          </thead>
+          <tbody id="fwdTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Reverse Table -->
+      <div class="table-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="color:#1e3a8a; font-size:0.93rem;">(2) பின்னோக்குச் சார்பு பண்பு வரைகோடு:</strong>
+          <button class="btn btn-del" onclick="clearReverseTable()">🗑️ அழி</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>வ. எண்</th>
+              <th>பின்னோக்குச் சார்பு மின்னழுத்த வேறுபாடு (V<sub>R</sub>)</th>
+              <th>பின்னோக்குச் சார்பு மின்னோட்டம் (I<sub>R</sub>)</th>
+            </tr>
+            <tr class="unit-row">
+              <th>-</th>
+              <th>V</th>
+              <th>&mu;A</th>
+            </tr>
+          </thead>
+          <tbody id="revTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right Column: Graph with Built-in Magnifying Glass -->
+    <div class="graph-card">
+      <div class="graph-header">
+        <div>
+          <strong style="color:#1e3a8a; font-size:0.95rem;">📈 பண்பு வரைகோடு (புள்ளி மேல் மவுஸ் வைத்தால் அங்கேயே ஜூம் ஆகும்)</strong>
+          <div style="margin-top:4px;">
+            <button id="toggleLensBtn" class="btn btn-toggle active" onclick="toggleInGraphLens()">🔍 ஜூம் லென்ஸ்: ON</button>
+            <span style="font-size:0.76rem; color:#475569; margin-left:6px;">(புள்ளியைக் கிளிக் செய்தால் அட்டவணையில் குறியாகும்)</span>
+          </div>
+        </div>
+        <div class="scale-badge">
+          <strong>அளவுத்திட்டம்:</strong><br>
+          +X: 1 cm = 0.1 V | +Y: 1 cm = 2 mA<br>
+          &minus;X: 1 cm = 1 V | &minus;Y: 1 cm = 100 &mu;A
+        </div>
+      </div>
+
+      <!-- Main Graph SVG with embedded Magnifier Lens -->
+      <svg id="viGraphSvg" viewBox="0 0 560 510"
+           style="width:100%; height:auto; background:#fffafa; border:1.5px solid #fca5a5; border-radius:6px; cursor:crosshair;"
+           onmousemove="handleGraphHover(event)"
+           onmouseleave="handleGraphLeave()"
+           onclick="handleGraphClick(event)"></svg>
+
+      <!-- Record Note Box-Counting Guide Strip (Directly helps students plot on graph sheet) -->
+      <div class="record-helper-strip" id="recordGuideStrip">
+        <span>📏 <strong>Record Graph Sheet குறிப்பு:</strong> வரைபடத்தில் உள்ள புள்ளி மேல் மவுஸை வைக்கவும் — எத்தனை பெட்டி தள்ளி புள்ளி வைக்க வேண்டும் என இங்கு காட்டும்!</span>
+      </div>
+
+      <div class="graph-readout-strip" id="graphReadoutStrip">
+        <span>வளைவுப்புள்ளி மின்னழுத்தம் = ____ V</span>
+        <span>&Delta;V<sub>F</sub> = ____ V</span>
+        <span>&Delta;I<sub>F</sub> = ____ mA</span>
+        <span>R<sub>F</sub> = ____ &Omega;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Calculations (Guided Step-by-Step Subtraction for Students) -->
+  <div class="section-title">4. கணக்கீடு (எளிமையான படிநிலை கழித்தல் முறை - Calculation)</div>
+  <div class="calc-card" id="calcBox">
+    <div class="math-line">வரைபடத்திலிருந்து, வளைவுப்புள்ளி மின்னழுத்த வேறுபாடு = <strong>____ V</strong></div>
+    <div class="math-line">மற்றும் வரைபடத்தின் சாய்வு = <span class="frac"><span class="num">&Delta;I<sub>F</sub></span><span class="den">&Delta;V<sub>F</sub></span></span></div>
+    <div class="math-line">&Delta;V<sub>F</sub> = <strong>____ V</strong> &nbsp;&nbsp;;&nbsp;&nbsp; &Delta;I<sub>F</sub> = <strong>____ mA = ____ &times; 10<sup>&minus;3</sup> A</strong></div>
+    <div class="math-line">
+      எனவே முன்னோக்குச் சார்பு மின்தடை, R<sub>F</sub> = <span class="frac"><span class="num">1</span><span class="den">சாய்வு</span></span> = 
+      <span class="frac"><span class="num">&Delta;V<sub>F</sub></span><span class="den">&Delta;I<sub>F</sub></span></span> = 
+      <span class="frac"><span class="num">____</span><span class="den">____ &times; 10<sup>&minus;3</sup></span></span> = <strong>____ &Omega;</strong>
+    </div>
+  </div>
+
+  <!-- 5. Procedure -->
+  <div class="section-title">5. செய்முறை (Procedure)</div>
+  <div class="procedure-card">
+    <p style="margin-top:0; font-weight:bold; color:#1e3a8a;">(1) முன்னோக்குச் சார்பு பண்பு வரைகோடு:</p>
+    <ul>
+      <li>முன்னோக்குச் சார்பில், PN சந்தி டையோடின் P-பகுதி DC மின்மூலத்தின் நேர்மின் முனையிலும், N-பகுதி எதிர்மின் முனையிலும் இணைக்கப்படுகின்றன.</li>
+      <li>முன்னோக்கு மின்னழுத்த வேறுபாடு V<sub>F</sub>-ன் மதிப்பு 0.1 V-ன் படிகளில் அதிகரிக்கப்பட்டு, ஒவ்வொரு முறையும் டையோடு வழியே செல்லும் முன்னோக்கு மின்னோட்டம் I<sub>F</sub> மில்லி அம்மீட்டரில் குறித்துக் கொள்ளப்படுகிறது.</li>
+      <li>மின்னழுத்த வேறுபாட்டை நேர்குறி X-அச்சிலும், மின்னோட்டத்தை நேர்குறி Y-அச்சிலும் கொண்டு வரைபடம் வரையப்படுகிறது.</li>
+      <li>வரைகோட்டில் புள்ளியிடப்பட்ட கோட்டினால் குறிக்கப்பட்ட மின்னழுத்த வேறுபாடு, டையோடின் <strong>வளைவுப்புள்ளி மின்னழுத்த வேறுபாடு</strong> ஆகும்.</li>
+      <li>
+        பண்பு வரைகோட்டின் சாய்வின் தலைகீழ் மதிப்பு டையோடின் முன்னோக்கு மின்தடையைத் தருகிறது:<br>
+        <div class="boxed-formula">
+          R<sub>F</sub> = <span class="frac"><span class="num">1</span><span class="den">சாய்வு</span></span> = <span class="frac"><span class="num">&Delta;V<sub>F</sub></span><span class="den">&Delta;I<sub>F</sub></span></span> &nbsp;&Omega;
+        </div>
+      </li>
+    </ul>
+
+    <p style="font-weight:bold; color:#1e3a8a; margin-top:12px;">(2) பின்னோக்குச் சார்பு பண்பு வரைகோடு:</p>
+    <ul>
+      <li>பின்னோக்குச் சார்பில், PN சந்தி டையோடின் P-பகுதி DC மின்மூலத்தின் எதிர் முனையிலும், N-பகுதி நேர்மின் முனையிலும் இணைக்கப்படுகின்றன.</li>
+      <li>பின்னோக்கு மின்னழுத்த வேறுபாடு V<sub>R</sub>-ன் மதிப்பு 1 V-ன் படிகளில் அதிகரிக்கப்பட்டு, ஒவ்வொரு முறையும் பின்னோக்கு மின்னோட்டம் I<sub>R</sub> மைக்ரோ அம்மீட்டரில் குறித்துக் கொள்ளப்படுகிறது.</li>
+      <li>மின்னழுத்த வேறுபாட்டை எதிர்குறி X-அச்சிலும், மின்னோட்டத்தை எதிர்குறி Y-அச்சிலும் கொண்டு பின்னோக்குச் சார்பு பண்பு வரைகோடு வரையப்படுகிறது.</li>
+    </ul>
+  </div>
+
+  <!-- 6. Result -->
+  <div class="section-title">6. முடிவு (Result)</div>
+  <div class="final-result">
+    <div style="font-weight:bold; margin-bottom:6px; color:#14532d;">PN சந்தி டையோடின் மின்னழுத்த வேறுபாடு மற்றும் மின்னோட்டம் இடையேயான பண்பு வரைகோடுகள் வரையப்பட்டன.</div>
+    <div>(1) PN சந்தி டையோடின் வளைவுப்புள்ளி மின்னழுத்த வேறுபாடு = <strong><span id="res_knee">____ V</span></strong></div>
+    <div style="margin-top:5px;">(2) PN சந்தி டையோடின் முன்னோக்குச் சார்பு மின்தடை <strong>R<sub>F</sub> = <span id="res_rf">____ &Omega;</span></strong></div>
+  </div>
+</div>
+
+<!-- Viva Modal -->
+<div id="vivaModal" class="modal">
+  <div class="modal-box">
+    <h3 style="margin-top:0; color:#1e3a8a;">❓ வாய்வழி கேள்விகள் (PN சந்தி டையோடு)</h3>
+
+    <p><strong>1. வளைவுப்புள்ளி மின்னழுத்த வேறுபாடு (Knee Voltage / Barrier Potential) என்றால் என்ன?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! முன்னோக்குச் சார்பில் எந்தக் குறிப்பிட்ட மின்னழுத்தத்திற்குப் பிறகு டையோடு வழியே பாயும் மின்னோட்டம் மிக வேகமாக அதிகரிக்கத் தொடங்குகிறதோ, அந்த மின்னழுத்தமே வளைவுப்புள்ளி மின்னழுத்த வேறுபாடு ஆகும்.')">முன்னோக்குச் சார்பில் மின்னோட்டம் வேகமாக அதிகரிக்கத் தொடங்கும் மின்னழுத்தம்</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">டையோடு முறிவடையும் மின்னழுத்தம்</button>
+
+    <p style="margin-top:12px;"><strong>2. முன்னோக்குச் சார்பில் டையோடுடன் தொடரிணைப்பில் 470 &Omega; மின்தடையாக்கி இணைக்கப்படுவதன் நோக்கம் என்ன?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! அதிகப்படியான மின்னோட்டத்திலிருந்து டையோடைப் பாதுகாக்க (Current Limiting) 470 Ω மின்தடையாக்கி இணைக்கப்படுகிறது.')">அதிக மின்னோட்டத்திலிருந்து டையோடைப் பாதுகாக்க</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">மின்னழுத்தத்தை இரட்டிப்பாக்க</button>
+
+    <p style="margin-top:12px;"><strong>3. பின்னோக்குச் சார்பில் பாயும் மிகச்சிறிய மின்னோட்டம் (&mu;A) எதனால் ஏற்படுகிறது?</strong></p>
+    <button class="viva-opt" onclick="checkViva(this, true, 'சரி! சிறுபான்மை மின்னூட்ட ஊர்திகளின் (Minority carriers) இயக்கத்தால் பின்னோக்குக் கசிவு மின்னோட்டம் ஏற்படுகிறது.')">சிறுபான்மை மின்னூட்ட ஊர்திகளால் (Minority carriers)</button>
+    <button class="viva-opt" onclick="checkViva(this, false, 'தவறு!')">பெரும்பான்மை மின்னூட்ட ஊர்திகளால்</button>
+
+    <div id="vivaFeedback" style="margin-top:12px; font-weight:bold; padding:8px; border-radius:6px;"></div>
+    <br>
+    <button class="btn" style="background:#334155;" onclick="closeViva()">மூடு</button>
+  </div>
+</div>
+
+<script>
+  let currentTeam = 1;
+  const APPARATUS = ['Battery', 'Resistor', 'Ammeter', 'Diode', 'Voltmeter'];
+  let connected = { Battery: false, Resistor: false, Ammeter: false, Diode: false, Voltmeter: false };
+
+  let biasMode = 'FORWARD';
+  let sliderIndex = 0;
+
+  let fwdData = new Array(7).fill(null);
+  let revData = new Array(10).fill(null);
+
+  // Graph coordinate constants
+  const OX = 270;
+  const OY = 285;
+  const PX_V_FWD = 320; // 32 px = 1 cm = 0.1 V (so 1 small line = 3.2 px = 0.01 V)
+  const PX_MA = 13;     // 26 px = 1 cm = 2 mA (so 1 small line = 2.6 px = 0.2 mA)
+  const PX_V_REV = 24;  // 24 px = 1 cm = 1 V (so 1 small line = 2.4 px = 0.1 V)
+  const PX_UA = 0.32;   // 32 px = 1 cm = 100 uA (so 1 small line = 3.2 px = 10 uA)
+
+  // In-Graph Magnifying Lens State
+  let lensEnabled = true;
+  let hoverLens = { active: false, x: 0, y: 0, snapPt: null };
+
+  const teamSelect = document.getElementById('teamSelect');
+  for (let t = 1; t <= 30; t++) {
+    const opt = document.createElement('option');
+    opt.value = t;
+    opt.innerText = `Team ${t}`;
+    teamSelect.appendChild(opt);
+  }
+
+  function buildTables() {
+    const fwdBody = document.getElementById('fwdTableBody');
+    let fHtml = '';
+    for (let idx = 0; idx < 7; idx++) {
+      fHtml += `
+        <tr>
+          <td>${idx + 1}</td>
+          <td id="fwd_v_${idx}" class="val-cell">-</td>
+          <td id="fwd_i_${idx}" class="val-cell">${idx < 4 ? '0' : '-'}</td>
+        </tr>
+      `;
+    }
+    fwdBody.innerHTML = fHtml;
+
+    const revBody = document.getElementById('revTableBody');
+    let rHtml = '';
+    for (let idx = 0; idx < 10; idx++) {
+      rHtml += `
+        <tr>
+          <td>${idx + 1}</td>
+          <td id="rev_v_${idx}" class="val-cell">-</td>
+          <td id="rev_i_${idx}" class="val-cell">-</td>
+        </tr>
+      `;
+    }
+    revBody.innerHTML = rHtml;
+  }
+
+  function changeTeam(t) {
+    currentTeam = parseInt(t);
+    clearForwardTable();
+    clearReverseTable();
+    updateAnalogMeters();
+    drawGraphAndCalculate();
+    setExplanation('', `👥 Team ${currentTeam} தேர்ந்தெடுக்கப்பட்டது`, `Team ${currentTeam}-க்கான 1N4007 டையோடு தயாராக உள்ளது. மின்சுற்றை இணைத்து அளவீடுகளை எடுக்கவும்.`);
+  }
+
+  function getTeamCurve() {
+    const shift = ((currentTeam * 3) % 7) - 3;
+    const kneeV = +(0.55 + (shift * 0.005)).toFixed(3);
+    const i05 = +(0.8 + ((currentTeam % 4) * 0.2)).toFixed(1);
+    const i06 = +(3.4 + ((currentTeam % 5) * 0.2)).toFixed(1);
+    const slopeMAperV = 135 + ((currentTeam * 5) % 20);
+    const i07 = +(i06 + slopeMAperV * 0.1).toFixed(1);
+
+    const fwdCurve = [
+      { v: 0.1, i: 0.0 },
+      { v: 0.2, i: 0.0 },
+      { v: 0.3, i: 0.0 },
+      { v: 0.4, i: 0.0 },
+      { v: 0.5, i: i05 },
+      { v: 0.6, i: i06 },
+      { v: 0.7, i: i07 }
+    ];
+
+    const baseLeak = 45 + ((currentTeam * 3) % 15);
+    const revCurve = [];
+    for (let v = 1; v <= 10; v++) {
+      revCurve.push({ v: v, i: baseLeak + v * 12 });
+    }
+    return { kneeV, fwdCurve, revCurve };
+  }
+
+  function setExplanation(type, tag, msg) {
+    const box = document.getElementById('stepExplanation');
+    box.className = 'concept-box' + (type ? ' ' + type : '');
+    box.innerHTML = `<span class="tag">${tag}</span><br>${msg}`;
+  }
+
+  function isAllConnected() {
+    return APPARATUS.every(k => connected[k]);
+  }
+
+  function refreshApparatusUI() {
+    let count = 0;
+    APPARATUS.forEach(item => {
+      const btn = document.getElementById('item-' + item);
+      const chk = document.getElementById('chk-' + item);
+      const rem = document.getElementById('rem-' + item);
+      const svgEl = document.getElementById('svg-' + item);
+
+      if (connected[item]) {
+        count++;
+        btn.classList.add('connected');
+        chk.innerText = '✅';
+        chk.className = '';
+        rem.style.display = 'inline-flex';
+        if (svgEl) svgEl.style.display = 'block';
+      } else {
+        btn.classList.remove('connected');
+        chk.innerText = '+';
+        chk.className = 'plus-icon';
+        rem.style.display = 'none';
+        if (svgEl) svgEl.style.display = 'none';
+      }
+    });
+
+    const banner = document.getElementById('statusBanner');
+    if (count === 5) {
+      banner.className = 'status-banner ready';
+      banner.innerText = '✅ மின்சுற்று இணைக்கப்பட்டது! அனலாக் மீட்டர்களைக் கவனித்து அளவீடுகளைப் பதிவு செய்க.';
+    } else {
+      banner.className = 'status-banner';
+      banner.innerText = `⚠️ மின்சுற்று முழுமையடையவில்லை (${count}/5). இடதுபுறம் உள்ள கருவிகளை இணைக்கவும்!`;
+    }
+    updateAnalogMeters();
+  }
+
+  function connectItem(item) {
+    connected[item] = true;
+    refreshApparatusUI();
+    if (isAllConnected()) {
+      setExplanation('success', '✅ மின்சுற்று தயார்', 'மின்னழுத்தத்தை மாற்றும்போது அனலாக் வோல்ட்மீட்டர் மற்றும் அம்மீட்டர் முட்கள் நகர்வதைக் கவனித்து அளவீடுகளைப் பதிவு செய்க.');
+    }
+  }
+
+  function disconnectItem(item) {
+    connected[item] = false;
+    refreshApparatusUI();
+  }
+
+  function connectAll() {
+    APPARATUS.forEach(k => { connected[k] = true; });
+    refreshApparatusUI();
+    setExplanation('success', '⚡ அனைத்து கருவிகளும் இணைக்கப்பட்டன', 'அளவீடுகளைப் பதிவு செய்தபின், வரைபடத்தில் உள்ள புள்ளிகள் மேல் மவுஸை வைத்தால் அங்கேயே ஜூம் லென்ஸ் மூலம் Record Note பெட்டிகளின் எண்ணிக்கையைப் பார்க்கலாம்.');
+  }
+
+  function disconnectAll() {
+    APPARATUS.forEach(k => { connected[k] = false; });
+    refreshApparatusUI();
+  }
+
+  function switchBias(mode) {
+    biasMode = mode;
+    document.getElementById('tabForward').classList.toggle('active', mode === 'FORWARD');
+    document.getElementById('tabReverse').classList.toggle('active', mode === 'REVERSE');
+
+    const slider = document.getElementById('voltSlider');
+    sliderIndex = 0;
+    slider.value = 0;
+
+    if (mode === 'FORWARD') {
+      slider.min = 0;
+      slider.max = 6;
+      document.getElementById('circuitCaption').innerText = 'முன்னோக்குச் சார்பில் PN சந்தி டையோடு (P → +ve, N → −ve)';
+      document.getElementById('batTopSign').textContent = '+';
+      document.getElementById('batBotSign').textContent = '−';
+      document.getElementById('batRangeText').textContent = '(0–2 V)';
+      document.getElementById('ammeterSymbol').textContent = 'mA';
+      document.getElementById('diodeForwardShape').style.display = 'block';
+      document.getElementById('diodeReverseShape').style.display = 'none';
+      document.getElementById('voltGaugeTitle').innerHTML = 'வோல்ட்மீட்டர் (Voltmeter — 0 to 1 V)';
+      document.getElementById('currGaugeTitle').innerHTML = 'மில்லி அம்மீட்டர் (Milliammeter — 0 to 20 mA)';
+      document.getElementById('sliderLabel').innerText = 'முன்னோக்கு மின்னழுத்தம் (0.1 V படிகள்):';
+    } else {
+      slider.min = 0;
+      slider.max = 9;
+      document.getElementById('circuitCaption').innerText = 'பின்னோக்குச் சார்பில் PN சந்தி டையோடு (P → −ve, N → +ve)';
+      document.getElementById('batTopSign').textContent = '−';
+      document.getElementById('batBotSign').textContent = '+';
+      document.getElementById('batRangeText').textContent = '(0–15 V)';
+      document.getElementById('ammeterSymbol').textContent = 'μA';
+      document.getElementById('diodeForwardShape').style.display = 'none';
+      document.getElementById('diodeReverseShape').style.display = 'block';
+      document.getElementById('voltGaugeTitle').innerHTML = 'வோல்ட்மீட்டர் (Voltmeter — 0 to 10 V)';
+      document.getElementById('currGaugeTitle').innerHTML = 'மைக்ரோ அம்மீட்டர் (Microammeter — 0 to 200 μA)';
+      document.getElementById('sliderLabel').innerText = 'பின்னோக்கு மின்னழுத்தம் (1 V படிகள்):';
+    }
+    updateAnalogMeters();
+  }
+
+  function onSliderChange(val) {
+    sliderIndex = parseInt(val);
+    updateAnalogMeters();
+  }
+
+  function stepVoltage(delta) {
+    const slider = document.getElementById('voltSlider');
+    const next = Math.max(parseInt(slider.min), Math.min(parseInt(slider.max), sliderIndex + delta));
+    sliderIndex = next;
+    slider.value = next;
+    updateAnalogMeters();
+  }
+
+  function drawAnalogGauge(svgEl, value, maxVal, majorStep, unitLabel, isActive) {
+    const cx = 120;
+    const cy = 96;
+    const r = 68;
+    const startDeg = -70;
+    const endDeg = 70;
+
+    let html = '';
+    const radStart = (startDeg - 90) * Math.PI / 180;
+    const radEnd = (endDeg - 90) * Math.PI / 180;
+    const x1 = cx + r * Math.cos(radStart);
+    const y1 = cy + r * Math.sin(radStart);
+    const x2 = cx + r * Math.cos(radEnd);
+    const y2 = cy + r * Math.sin(radEnd);
+    html += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#1e293b" stroke-width="2.2"/>`;
+
+    const numTicks = Math.round(maxVal / majorStep);
+    for (let t = 0; t <= numTicks; t++) {
+      const frac = t / numTicks;
+      const ang = (startDeg + frac * (endDeg - startDeg) - 90) * Math.PI / 180;
+      const tx1 = cx + (r - 6) * Math.cos(ang);
+      const ty1 = cy + (r - 6) * Math.sin(ang);
+      const tx2 = cx + (r + 4) * Math.cos(ang);
+      const ty2 = cy + (r + 4) * Math.sin(ang);
+      const lx = cx + (r + 13) * Math.cos(ang);
+      const ly = cy + (r + 13) * Math.sin(ang);
+
+      html += `<line x1="${tx1.toFixed(1)}" y1="${ty1.toFixed(1)}" x2="${tx2.toFixed(1)}" y2="${ty2.toFixed(1)}" stroke="#0f172a" stroke-width="1.6"/>`;
+      const lblVal = +(t * majorStep).toFixed(1);
+      if (t % 2 === 0 || numTicks <= 10) {
+        html += `<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#0f172a">${lblVal}</text>`;
+      }
+    }
+
+    html += `<text x="${cx}" y="56" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">${unitLabel}</text>`;
+
+    const clampedVal = isActive ? Math.max(0, Math.min(maxVal, value)) : 0;
+    const needleDeg = startDeg + (clampedVal / maxVal) * (endDeg - startDeg);
+    const nRad = (needleDeg - 90) * Math.PI / 180;
+    const nx = cx + (r - 4) * Math.cos(nRad);
+    const ny = cy + (r - 4) * Math.sin(nRad);
+
+    html += `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>`;
+    html += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="#0f172a"/>`;
+
+    svgEl.innerHTML = html;
+  }
+
+  function updateAnalogMeters() {
+    const curve = getTeamCurve();
+    const active = isAllConnected();
+    const vSvg = document.getElementById('voltGaugeSvg');
+    const cSvg = document.getElementById('currGaugeSvg');
+
+    if (biasMode === 'FORWARD') {
+      const pt = curve.fwdCurve[sliderIndex];
+      drawAnalogGauge(vSvg, pt.v, 1.0, 0.1, 'V', active);
+      drawAnalogGauge(cSvg, pt.i, 20, 2, 'mA', active);
+      document.getElementById('voltMeterVal').innerText = active ? `${pt.v.toFixed(1)} V` : '0.0 V';
+      document.getElementById('currMeterVal').innerText = active ? `${pt.i.toFixed(1)} mA` : '0.0 mA';
+    } else {
+      const pt = curve.revCurve[sliderIndex];
+      drawAnalogGauge(vSvg, pt.v, 10, 1, 'V', active);
+      drawAnalogGauge(cSvg, pt.i, 200, 20, 'μA', active);
+      document.getElementById('voltMeterVal').innerText = active ? `${pt.v} V` : '0 V';
+      document.getElementById('currMeterVal').innerText = active ? `${pt.i} μA` : '0 μA';
+    }
+  }
+
+  function recordCurrentReading() {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ மின்சுற்று முழுமையடையவில்லை', 'முதலில் இடதுபுறம் உள்ள 5 கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    const curve = getTeamCurve();
+    if (biasMode === 'FORWARD') {
+      const pt = curve.fwdCurve[sliderIndex];
+      fwdData[sliderIndex] = { v: pt.v, i: pt.i };
+      document.getElementById(`fwd_v_${sliderIndex}`).innerText = pt.v.toFixed(1);
+      document.getElementById(`fwd_i_${sliderIndex}`).innerText = pt.i.toFixed(1);
+      setExplanation('success', `✅ முன்னோக்கு அளவீடு #${sliderIndex + 1} பதிவானது`, `V<sub>F</sub> = ${pt.v.toFixed(1)} V, I<sub>F</sub> = ${pt.i.toFixed(1)} mA வரைபடத்தில் குறிக்கப்பட்டது.`);
+    } else {
+      const pt = curve.revCurve[sliderIndex];
+      revData[sliderIndex] = { v: pt.v, i: pt.i };
+      document.getElementById(`rev_v_${sliderIndex}`).innerText = pt.v;
+      document.getElementById(`rev_i_${sliderIndex}`).innerText = pt.i;
+      setExplanation('success', `✅ பின்னோக்கு அளவீடு #${sliderIndex + 1} பதிவானது`, `V<sub>R</sub> = ${pt.v} V, I<sub>R</sub> = ${pt.i} μA வரைபடத்தில் குறிக்கப்பட்டது.`);
+    }
+    drawGraphAndCalculate();
+  }
+
+  function autoFillBiasReadings() {
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ மின்சுற்று முழுமையடையவில்லை', 'முதலில் இடதுபுறம் உள்ள 5 கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+    const curve = getTeamCurve();
+    if (biasMode === 'FORWARD') {
+      curve.fwdCurve.forEach((pt, idx) => {
+        fwdData[idx] = { v: pt.v, i: pt.i };
+        document.getElementById(`fwd_v_${idx}`).innerText = pt.v.toFixed(1);
+        document.getElementById(`fwd_i_${idx}`).innerText = pt.i.toFixed(1);
+      });
+      setExplanation('success', '⚡ முன்னோக்குச் சார்பு அளவீடுகள் அனைத்தும் பதிவாயின', 'வரைபடப் புள்ளிகள் மேல் மவுஸை வைத்தால் அங்கேயே ஜூம் ஆகி Record Note-ல் எத்தனை பெட்டி தள்ளி வைக்க வேண்டும் எனக் காட்டும்.');
+    } else {
+      curve.revCurve.forEach((pt, idx) => {
+        revData[idx] = { v: pt.v, i: pt.i };
+        document.getElementById(`rev_v_${idx}`).innerText = pt.v;
+        document.getElementById(`rev_i_${idx}`).innerText = pt.i;
+      });
+      setExplanation('success', '⚡ பின்னோக்குச் சார்பு அளவீடுகள் அனைத்தும் பதிவாயின', 'பின்னோக்குச் சார்பு வரைகோடு முழுமையாக வரையப்பட்டது.');
+    }
+    drawGraphAndCalculate();
+  }
+
+  function clearForwardTable() {
+    fwdData = new Array(7).fill(null);
+    for (let idx = 0; idx < 7; idx++) {
+      document.getElementById(`fwd_v_${idx}`).innerText = '-';
+      document.getElementById(`fwd_i_${idx}`).innerText = idx < 4 ? '0' : '-';
+    }
+    drawGraphAndCalculate();
+  }
+
+  function clearReverseTable() {
+    revData = new Array(10).fill(null);
+    for (let idx = 0; idx < 10; idx++) {
+      document.getElementById(`rev_v_${idx}`).innerText = '-';
+      document.getElementById(`rev_i_${idx}`).innerText = '-';
+    }
+    drawGraphAndCalculate();
+  }
+
+  // Toggle In-Graph Lens
+  function toggleInGraphLens() {
+    lensEnabled = !lensEnabled;
+    const btn = document.getElementById('toggleLensBtn');
+    btn.classList.toggle('active', lensEnabled);
+    btn.innerText = lensEnabled ? '🔍 ஜூம் லென்ஸ்: ON' : '🔍 ஜூம் லென்ஸ்: OFF';
+    if (!lensEnabled) hoverLens.active = false;
+    drawGraphAndCalculate();
+  }
+
+  // Calculate Exact Record-Note Graph Sheet Box Count for any point
+  function getRecordSheetBoxGuide(pt) {
+    if (pt.type === 'FORWARD') {
+      // Scale: +X: 1 big box (10 small lines) = 0.1 V  |  +Y: 1 big box (10 small lines) = 2 mA (1 small line = 0.2 mA)
+      const xBig = Math.round(pt.v / 0.1);
+      const totalYSmall = Math.round(pt.i / 0.2);
+      const yBig = Math.floor(totalYSmall / 10);
+      const ySmall = totalYSmall % 10;
+      const yDesc = ySmall === 0 ? `${yBig} பெரிய பெட்டி` : `${yBig} பெரிய பெட்டி + ${ySmall} சின்ன கோடு`;
+      return {
+        shortText: `X: ${xBig} பெட்டி | Y: ${yBig} பெட்டி ${ySmall > 0 ? `+ ${ySmall} கோடு` : ''}`,
+        fullHtml: `<span>📏 <strong>Record Graph Sheet-ல் குறிக்க:</strong> வலதுபுறம் (+X) <strong>${xBig} பெரிய பெட்டி</strong>, மேல்புறம் (+Y) <strong>${yDesc}</strong></span> <span class="coord-pill">(${pt.v.toFixed(1)} V, ${pt.i.toFixed(1)} mA)</span>`
+      };
+    } else {
+      // Scale: -X: 1 big box = 1 V  |  -Y: 1 big box = 100 uA (1 small line = 10 uA)
+      const xBig = pt.v;
+      const totalYSmall = Math.round(pt.i / 10);
+      const yBig = Math.floor(totalYSmall / 10);
+      const ySmall = totalYSmall % 10;
+      const yDesc = ySmall === 0 ? `${yBig} பெரிய பெட்டி` : `${yBig} பெரிய பெட்டி + ${ySmall} சின்ன கோடு`;
+      return {
+        shortText: `X: ${xBig} பெட்டி | Y: ${yBig} பெட்டி ${ySmall > 0 ? `+ ${ySmall} கோடு` : ''}`,
+        fullHtml: `<span>📏 <strong>Record Graph Sheet-ல் குறிக்க:</strong> இடதுபுறம் (&minus;X) <strong>${xBig} பெரிய பெட்டி</strong>, கீழ்ப்புறம் (&minus;Y) <strong>${yDesc}</strong></span> <span class="coord-pill">(${pt.v} V, ${pt.i} μA)</span>`
+      };
+    }
+  }
+
+  function findNearestDataPoint(svgX, svgY) {
+    const curve = getTeamCurve();
+    let bestPt = null;
+    let bestDist = Infinity;
+
+    curve.fwdCurve.forEach((pt, idx) => {
+      const px = OX + pt.v * PX_V_FWD;
+      const py = OY - pt.i * PX_MA;
+      const dist = Math.hypot(svgX - px, svgY - py);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestPt = { type: 'FORWARD', index: idx, v: pt.v, i: pt.i, px, py };
+      }
+    });
+
+    curve.revCurve.forEach((pt, idx) => {
+      const px = OX - pt.v * PX_V_REV;
+      const py = OY + pt.i * PX_UA;
+      const dist = Math.hypot(svgX - px, svgY - py);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestPt = { type: 'REVERSE', index: idx, v: pt.v, i: pt.i, px, py };
+      }
+    });
+
+    return bestDist <= 38 ? bestPt : null;
+  }
+
+  function getSvgEventCoords(evt) {
+    const svg = document.getElementById('viGraphSvg');
+    const rect = svg.getBoundingClientRect();
+    return {
+      x: (evt.clientX - rect.left) * (560 / rect.width),
+      y: (evt.clientY - rect.top) * (510 / rect.height)
+    };
+  }
+
+  function handleGraphHover(evt) {
+    if (!lensEnabled) return;
+    const coords = getSvgEventCoords(evt);
+    const snapPt = findNearestDataPoint(coords.x, coords.y);
+    hoverLens = {
+      active: true,
+      x: snapPt ? snapPt.px : coords.x,
+      y: snapPt ? snapPt.py : coords.y,
+      snapPt: snapPt
+    };
+
+    const guideStrip = document.getElementById('recordGuideStrip');
+    if (snapPt) {
+      guideStrip.innerHTML = getRecordSheetBoxGuide(snapPt).fullHtml;
+    } else {
+      guideStrip.innerHTML = `<span>📏 <strong>Record Graph Sheet குறிப்பு:</strong> புள்ளி மேல் மவுஸை வைத்தால், எத்தனை பெரிய பெட்டி &amp; சின்ன கோடு தள்ளி புள்ளி வைக்க வேண்டும் எனக் காட்டும்!</span>`;
+    }
+
+    drawGraphAndCalculate();
+  }
+
+  function handleGraphLeave() {
+    if (hoverLens.active) {
+      hoverLens.active = false;
+      drawGraphAndCalculate();
+    }
+  }
+
+  // Clicking on any point on the graph directly plots & records it into the table
+  function handleGraphClick(evt) {
+    const coords = getSvgEventCoords(evt);
+    const snapPt = findNearestDataPoint(coords.x, coords.y);
+    if (!snapPt) return;
+
+    if (!isAllConnected()) {
+      setExplanation('warn', '⚠️ மின்சுற்று முழுமையடையவில்லை', 'முதலில் இடதுபுறம் உள்ள 5 கருவிகளையும் இணைக்கவும்.');
+      return;
+    }
+
+    if (snapPt.type === 'FORWARD') {
+      fwdData[snapPt.index] = { v: snapPt.v, i: snapPt.i };
+      document.getElementById(`fwd_v_${snapPt.index}`).innerText = snapPt.v.toFixed(1);
+      document.getElementById(`fwd_i_${snapPt.index}`).innerText = snapPt.i.toFixed(1);
+    } else {
+      revData[snapPt.index] = { v: snapPt.v, i: snapPt.i };
+      document.getElementById(`rev_v_${snapPt.index}`).innerText = snapPt.v;
+      document.getElementById(`rev_i_${snapPt.index}`).innerText = snapPt.i;
+    }
+    document.getElementById('recordGuideStrip').innerHTML = getRecordSheetBoxGuide(snapPt).fullHtml + ` <strong style="color:#15803d;">✅ அட்டவணையில் குறிக்கப்பட்டது!</strong>`;
+    drawGraphAndCalculate();
+  }
+
+  // Generate inner SVG markup for the main graph (reused cleanly inside the In-Graph Magnifying Lens)
+  function buildGraphSceneMarkup(includeSlopeAndPoints) {
+    let s = '';
+
+    // Minor (1 mm) & Major (1 cm) Red Graph Sheet Grid Lines
+    for (let x = 22; x <= 542; x += 6.4) {
+      const isMajor = Math.abs((x - OX) % 32) < 1.5;
+      s += `<line x1="${x.toFixed(1)}" y1="18" x2="${x.toFixed(1)}" y2="492" stroke="${isMajor ? '#f87171' : '#fecaca'}" stroke-width="${isMajor ? 1.15 : 0.65}"/>`;
+    }
+    for (let y = 18; y <= 492; y += 5.2) {
+      const isMajor = Math.abs((y - OY) % 26) < 1.5;
+      s += `<line x1="22" y1="${y.toFixed(1)}" x2="542" y2="${y.toFixed(1)}" stroke="${isMajor ? '#f87171' : '#fecaca'}" stroke-width="${isMajor ? 1.15 : 0.65}"/>`;
+    }
+
+    // Main Axes
+    s += `<line x1="22" y1="${OY}" x2="542" y2="${OY}" stroke="#0f172a" stroke-width="2"/>`;
+    s += `<line x1="${OX}" y1="18" x2="${OX}" y2="492" stroke="#0f172a" stroke-width="2"/>`;
+
+    // Axis Titles
+    s += `<text x="536" y="${OY - 7}" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="end">+V<tspan dy="3" font-size="8">F</tspan><tspan dy="-3"> (V)</tspan></text>`;
+    s += `<text x="26" y="${OY - 7}" font-size="11" font-weight="bold" fill="#1e3a8a">−V<tspan dy="3" font-size="8">R</tspan><tspan dy="-3"> (V)</tspan></text>`;
+    s += `<text x="${OX + 8}" y="28" font-size="11" font-weight="bold" fill="#1e3a8a">+I<tspan dy="3" font-size="8">F</tspan><tspan dy="-3"> (mA)</tspan></text>`;
+    s += `<text x="${OX + 8}" y="486" font-size="11" font-weight="bold" fill="#1e3a8a">−I<tspan dy="3" font-size="8">R</tspan><tspan dy="-3"> (μA)</tspan></text>`;
+    s += `<text x="${OX - 8}" y="${OY + 13}" font-size="10" font-weight="bold" fill="#0f172a">0</text>`;
+
+    // +X Ticks
+    for (let i = 1; i <= 8; i++) {
+      const vx = OX + (i * 0.1) * PX_V_FWD;
+      s += `<line x1="${vx}" y1="${OY - 3}" x2="${vx}" y2="${OY + 3}" stroke="#0f172a" stroke-width="1.3"/>`;
+      s += `<text x="${vx}" y="${OY + 14}" font-size="9" font-weight="bold" text-anchor="middle" fill="#0f172a">0.${i}</text>`;
+    }
+
+    // +Y Ticks
+    for (let m = 2; m <= 20; m += 2) {
+      const vy = OY - m * PX_MA;
+      s += `<line x1="${OX - 3}" y1="${vy}" x2="${OX + 3}" y2="${vy}" stroke="#0f172a" stroke-width="1.3"/>`;
+      s += `<text x="${OX - 7}" y="${vy + 3}" font-size="9" font-weight="bold" text-anchor="end" fill="#0f172a">${m}</text>`;
+    }
+
+    // -X Ticks
+    for (let r = 1; r <= 10; r++) {
+      const rx = OX - r * PX_V_REV;
+      s += `<line x1="${rx}" y1="${OY - 3}" x2="${rx}" y2="${OY + 3}" stroke="#0f172a" stroke-width="1.3"/>`;
+      s += `<text x="${rx}" y="${OY - 6}" font-size="9" font-weight="bold" text-anchor="middle" fill="#0f172a">${r}</text>`;
+    }
+
+    // -Y Ticks
+    for (let u = 100; u <= 600; u += 100) {
+      const uy = OY + u * PX_UA;
+      s += `<line x1="${OX - 3}" y1="${uy}" x2="${OX + 3}" y2="${uy}" stroke="#0f172a" stroke-width="1.3"/>`;
+      s += `<text x="${OX + 7}" y="${uy + 3}" font-size="9" font-weight="bold" fill="#0f172a">${u}</text>`;
+    }
+
+    if (!includeSlopeAndPoints) return s;
+
+    // Plot Forward Curve & Points
+    const validFwd = fwdData.filter(d => d !== null).sort((a, b) => a.v - b.v);
+    if (validFwd.length > 0) {
+      let pathD = `M ${OX} ${OY}`;
+      validFwd.forEach(pt => {
+        pathD += ` L ${(OX + pt.v * PX_V_FWD).toFixed(1)} ${(OY - pt.i * PX_MA).toFixed(1)}`;
+      });
+      s += `<path d="${pathD}" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>`;
+      validFwd.forEach(pt => {
+        const px = OX + pt.v * PX_V_FWD;
+        const py = OY - pt.i * PX_MA;
+        s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>`;
+      });
+    }
+
+    // Plot Reverse Curve & Points
+    const validRev = revData.filter(d => d !== null).sort((a, b) => a.v - b.v);
+    if (validRev.length > 0) {
+      let pathR = `M ${OX} ${OY}`;
+      validRev.forEach(pt => {
+        pathR += ` L ${(OX - pt.v * PX_V_REV).toFixed(1)} ${(OY + pt.i * PX_UA).toFixed(1)}`;
+      });
+      s += `<path d="${pathR}" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>`;
+      validRev.forEach(pt => {
+        const px = OX - pt.v * PX_V_REV;
+        const py = OY + pt.i * PX_UA;
+        s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.2" fill="#0284c7" stroke="#ffffff" stroke-width="1.2"/>`;
+      });
+    }
+
+    // Knee Voltage & Slope Triangle
+    const pt06 = fwdData[5];
+    const pt07 = fwdData[6];
+    const curve = getTeamCurve();
+
+    if (pt06 && pt07) {
+      const kneeX = OX + curve.kneeV * PX_V_FWD;
+      s += `<line x1="${kneeX.toFixed(1)}" y1="${OY - 22}" x2="${kneeX.toFixed(1)}" y2="${OY + 18}" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="3,2"/>`;
+      s += `<text x="${kneeX - 4}" y="${OY + 29}" font-size="9.5" font-weight="bold" fill="#15803d" text-anchor="end">வளைவுப்புள்ளி = ${curve.kneeV.toFixed(2)} V</text>`;
+
+      const x1 = OX + pt06.v * PX_V_FWD;
+      const y1 = OY - pt06.i * PX_MA;
+      const x2 = OX + pt07.v * PX_V_FWD;
+      const y2 = OY - pt07.i * PX_MA;
+
+      // Highlighted Slope Triangle
+      s += `<polygon points="${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="#22c55e" fill-opacity="0.16"/>`;
+
+      s += `<line x1="${OX}" y1="${y1.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4,3"/>`;
+      s += `<line x1="${OX}" y1="${y2.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4,3"/>`;
+      s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${OY}" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4,3"/>`;
+      s += `<line x1="${x2.toFixed(1)}" y1="${y2.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${OY}" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4,3"/>`;
+
+      s += `<polyline points="${x1.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y1.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="#16a34a" stroke-width="2.4"/>`;
+
+      const dV = +(pt07.v - pt06.v).toFixed(2);
+      const dI_mA = +(pt07.i - pt06.i).toFixed(1);
+
+      s += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="${(y1 + 13).toFixed(1)}" font-size="9.5" font-weight="bold" fill="#15803d" text-anchor="middle">ΔV<tspan dy="2" font-size="7.5">F</tspan><tspan dy="-2">=${dV}V</tspan></text>`;
+      s += `<text x="${(x2 + 6).toFixed(1)}" y="${((y1 + y2) / 2).toFixed(1)}" font-size="9.5" font-weight="bold" fill="#15803d">ΔI<tspan dy="2" font-size="7.5">F</tspan><tspan dy="-2">=${dI_mA}mA</tspan></text>`;
+    }
+
+    return s;
+  }
+
+  function drawGraphAndCalculate() {
+    const svg = document.getElementById('viGraphSvg');
+    const baseScene = buildGraphSceneMarkup(true);
+    let html = baseScene;
+
+    // Draw In-Graph Magnifying Glass right over the graph when hovering
+    if (lensEnabled && hoverLens.active) {
+      const r = 68;
+      const zoom = 2.6;
+      // Keep lens circle comfortably inside the 560x510 SVG canvas
+      const lx = Math.max(r + 8, Math.min(560 - r - 8, hoverLens.x));
+      const ly = Math.max(r + 8, Math.min(510 - r - 8, hoverLens.y));
+
+      const tx = lx - hoverLens.x * zoom;
+      const ty = ly - hoverLens.y * zoom;
+
+      html += `
+        <defs>
+          <clipPath id="inGraphLensClip">
+            <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${r}"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#inGraphLensClip)">
+          <rect x="${(lx - r).toFixed(1)}" y="${(ly - r).toFixed(1)}" width="${r * 2}" height="${r * 2}" fill="#fffafa"/>
+          <g transform="translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${zoom})">
+            ${baseScene}
+          </g>
+          <!-- Crosshair inside lens -->
+          <line x1="${(lx - 14).toFixed(1)}" y1="${ly.toFixed(1)}" x2="${(lx + 14).toFixed(1)}" y2="${ly.toFixed(1)}" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="2,2"/>
+          <line x1="${lx.toFixed(1)}" y1="${(ly - 14).toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + 14).toFixed(1)}" stroke="#0284c7" stroke-width="1.3" stroke-dasharray="2,2"/>
+        </g>
+        <!-- Magnifying Glass Rim -->
+        <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${r}" fill="none" stroke="#1e3a8a" stroke-width="3.5"/>
+        <circle cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="${r - 2}" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+      `;
+
+      // Floating Value + Record Box Count Badge attached to Magnifier
+      if (hoverLens.snapPt) {
+        const pt = hoverLens.snapPt;
+        const valText = pt.type === 'FORWARD'
+          ? `(${pt.v.toFixed(1)} V, ${pt.i.toFixed(1)} mA)`
+          : `(${pt.v} V, ${pt.i} μA)`;
+        const boxText = getRecordSheetBoxGuide(pt).shortText;
+
+        const badgeW = 166;
+        const badgeH = 38;
+        const bx = Math.max(8, Math.min(560 - badgeW - 8, lx - badgeW / 2));
+        const by = ly - r - badgeH - 6 > 6 ? ly - r - badgeH - 6 : ly + r + 8;
+
+        html += `
+          <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${badgeW}" height="${badgeH}" rx="6" fill="#0f172a" stroke="#facc15" stroke-width="1.5"/>
+          <text x="${(bx + badgeW / 2).toFixed(1)}" y="${(by + 15).toFixed(1)}" font-size="10.5" font-weight="bold" fill="#facc15" text-anchor="middle">${valText}</text>
+          <text x="${(bx + badgeW / 2).toFixed(1)}" y="${(by + 30).toFixed(1)}" font-size="9.2" font-weight="bold" fill="#86efac" text-anchor="middle">${boxText}</text>
+        `;
+      }
+    }
+
+    // Update Calculations (Guided Color-Coded Subtraction so students never make minus errors)
+    const pt06 = fwdData[5];
+    const pt07 = fwdData[6];
+    const curve = getTeamCurve();
+    const stripEl = document.getElementById('graphReadoutStrip');
+    const calcBox = document.getElementById('calcBox');
+
+    if (pt06 && pt07) {
+      const dV = +(pt07.v - pt06.v).toFixed(2);
+      const dI_mA = +(pt07.i - pt06.i).toFixed(1);
+      const rf = dV / (dI_mA * 1e-3);
+
+      stripEl.innerHTML = `
+        <span>வளைவுப்புள்ளி = ${curve.kneeV.toFixed(2)} V</span>
+        <span>&Delta;V<sub>F</sub> = ${dV} V</span>
+        <span>&Delta;I<sub>F</sub> = ${dI_mA} mA</span>
+        <span style="color:#15803d;">R<sub>F</sub> = ${rf.toFixed(2)} &Omega;</span>
+      `;
+
+      calcBox.innerHTML = `
+        <div class="math-line">வரைபடத்திலிருந்து, வளைவுப்புள்ளி மின்னழுத்த வேறுபாடு = <strong>${curve.kneeV.toFixed(2)} V</strong></div>
+        <div class="math-line">மற்றும் வரைபடத்தின் சாய்வு = <span class="frac"><span class="num">&Delta;I<sub>F</sub></span><span class="den">&Delta;V<sub>F</sub></span></span></div>
+        
+        <div class="math-line">
+          <strong>படி 1 (&Delta;V<sub>F</sub> கழித்தல்):</strong>
+          <span class="sub-step-box">
+            வலது புள்ளி <span class="sub-val-hi">${pt07.v.toFixed(1)} V</span> &minus; இடது புள்ளி <span class="sub-val-lo">${pt06.v.toFixed(1)} V</span> = <span class="sub-val-res">${dV} V</span>
+          </span>
+        </div>
+
+        <div class="math-line">
+          <strong>படி 2 (&Delta;I<sub>F</sub> கழித்தல்):</strong>
+          <span class="sub-step-box">
+            மேல் புள்ளி <span class="sub-val-hi">${pt07.i.toFixed(1)} mA</span> &minus; கீழ் புள்ளி <span class="sub-val-lo">${pt06.i.toFixed(1)} mA</span> = <span class="sub-val-res">${dI_mA} mA = ${dI_mA} &times; 10<sup>&minus;3</sup> A</span>
+          </span>
+        </div>
+
+        <div class="math-line">
+          <strong>படி 3 (மின்தடை கணக்கீடு):</strong> R<sub>F</sub> = <span class="frac"><span class="num">1</span><span class="den">சாய்வு</span></span> = 
+          <span class="frac"><span class="num">&Delta;V<sub>F</sub></span><span class="den">&Delta;I<sub>F</sub></span></span> = 
+          <span class="frac"><span class="num">${dV}</span><span class="den">${dI_mA} &times; 10<sup>&minus;3</sup></span></span> = 
+          <span class="frac"><span class="num">${dV} &times; 10<sup>3</sup></span><span class="den">${dI_mA}</span></span> = 
+          <strong style="color:#15803d; font-size:1.1rem; background:#dcfce7; padding:2px 8px; border-radius:5px;">${rf.toFixed(2)} &Omega;</strong>
+        </div>
+      `;
+
+      document.getElementById('res_knee').innerText = `${curve.kneeV.toFixed(2)} V`;
+      document.getElementById('res_rf').innerText = `${rf.toFixed(2)} Ω`;
+    } else {
+      stripEl.innerHTML = `
+        <span>வளைவுப்புள்ளி மின்னழுத்தம் = ____ V</span>
+        <span>&Delta;V<sub>F</sub> = ____ V</span>
+        <span>&Delta;I<sub>F</sub> = ____ mA</span>
+        <span>R<sub>F</sub> = ____ &Omega;</span>
+      `;
+      calcBox.innerHTML = `
+        <div class="math-line">வரைபடத்திலிருந்து, வளைவுப்புள்ளி மின்னழுத்த வேறுபாடு = <strong>____ V</strong></div>
+        <div class="math-line">மற்றும் வரைபடத்தின் சாய்வு = <span class="frac"><span class="num">&Delta;I<sub>F</sub></span><span class="den">&Delta;V<sub>F</sub></span></span></div>
+        <div class="math-line">&Delta;V<sub>F</sub> = <strong>____ V</strong> &nbsp;&nbsp;;&nbsp;&nbsp; &Delta;I<sub>F</sub> = <strong>____ mA = ____ &times; 10<sup>&minus;3</sup> A</strong></div>
+        <div class="math-line">
+          எனவே முன்னோக்குச் சார்பு மின்தடை, R<sub>F</sub> = <span class="frac"><span class="num">1</span><span class="den">சாய்வு</span></span> = 
+          <span class="frac"><span class="num">&Delta;V<sub>F</sub></span><span class="den">&Delta;I<sub>F</sub></span></span> = 
+          <span class="frac"><span class="num">____</span><span class="den">____ &times; 10<sup>&minus;3</sup></span></span> = <strong>____ &Omega;</strong>
+        </div>
+      `;
+      document.getElementById('res_knee').innerText = '____ V';
+      document.getElementById('res_rf').innerText = '____ Ω';
+    }
+
+    svg.innerHTML = html;
+  }
+
+  function openViva() { document.getElementById('vivaModal').style.display = 'flex'; }
+  function closeViva() { document.getElementById('vivaModal').style.display = 'none'; }
+  function checkViva(btn, isCorrect, explanation) {
+    const fb = document.getElementById('vivaFeedback');
+    if (isCorrect) {
+      btn.style.background = '#dcfce7';
+      btn.style.borderColor = '#16a34a';
+      fb.style.background = '#f0fdf4';
+      fb.style.color = '#15803d';
+      fb.innerText = '✅ ' + explanation;
+    } else {
+      btn.style.background = '#fee2e2';
+      btn.style.borderColor = '#dc2626';
+      fb.style.background = '#fef2f2';
+      fb.style.color = '#b91c1c';
+      fb.innerText = '❌ ' + explanation;
+    }
+  }
+
+  buildTables();
+  switchBias('FORWARD');
+  refreshApparatusUI();
+  drawGraphAndCalculate();
+</script>
+</body>
+</html>
